@@ -1,6 +1,6 @@
 # Module Services (`services/`)
 
-Pass one typed `payload` object and return validated module data. The example uses [`GetOrdersPayload` and `Order`](./module-types.md) and expects `GET /api/orders` to return an array from the same origin.
+Prefer a typed payload object when multiple or evolving fields form a contract; preserve existing signatures for simple calls. Return validated module data. The example uses [`GetOrdersPayload` and `Order`](./module-types.md) and expects `GET /api/orders` to return an array from the same origin.
 
 ## Mock data
 
@@ -24,6 +24,9 @@ export function updateMockOrderStatus(payload: UpdateOrderStatusPayload): Order 
   const order = mockOrders.find(({ id }) => id === payload.id)
   if (!order) throw new Error('Order not found')
 
+  if (order.status !== 'pending' || payload.status !== 'paid') {
+    throw new Error('Invalid order transition')
+  }
   order.status = payload.status
   return { ...order }
 }

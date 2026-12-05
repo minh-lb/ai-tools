@@ -66,14 +66,17 @@ import { OrderStatusBadge } from './order-status-badge'
 
 export function OrdersList({ cacheScope }: { cacheScope: string }) {
   const { status } = useOrderFilters()
-  const { query, sessionExpired } = useOrders(cacheScope, status)
-  const { updateStatus, isWriting, hasWriteError } = useUpdateOrderStatus(cacheScope)
+  const { query, access } = useOrders(cacheScope, status)
+  const { updateStatus, isWriting } = useUpdateOrderStatus(cacheScope)
   const { data, isPaused, isError, isFetching, refetch } = query
-  const orders = data?.state === 'ready' ? data.orders : undefined
-  const forbidden = data?.state === 'forbidden'
+  const orders = data
 
-  if (sessionExpired) {
+  if (access.sessionExpired) {
     return <p role="alert">Your session has expired. Please sign in again.</p>
+  }
+
+  if (access.readDenied) {
+    return <p role="alert">You do not have access to orders.</p>
   }
 
   const loadError = orders === undefined
@@ -83,13 +86,14 @@ export function OrdersList({ cacheScope }: { cacheScope: string }) {
   return (
     <>
       {isWriting && <p role="status">Updating the order…</p>}
-      {hasWriteError && <p role="alert">Unable to update the order. Please try again.</p>}
-      {orders === undefined && !isError && !forbidden && (
+      {access.writeDenied && <p role="alert">You do not have permission to update orders.</p>}
+      {access.writeUncertain && <p role="alert">Update outcome unknown. Further updates are blocked pending confirmation.</p>}
+      {orders === undefined && !isError && (
         <p role="status">{isPaused ? 'Waiting for a connection…' : 'Loading orders…'}</p>
       )}
-      {(forbidden || isError) && (
+      {isError && (
         <div>
-          <p role="alert">{forbidden ? 'You do not have access to the order list.' : loadError}</p>
+          <p role="alert">{loadError}</p>
           <button type="button" disabled={isFetching || isPaused} onClick={() => void refetch()}>
             Retry
           </button>
@@ -104,7 +108,7 @@ export function OrdersList({ cacheScope }: { cacheScope: string }) {
           {orders.map((order) => (
             <li key={order.id}>
               {order.id} <OrderStatusBadge status={order.status} />
-              {!isError && order.status === 'pending' && (
+              {!isError && !access.writeDenied && !access.writeUncertain && order.status === 'pending' && (
                 <MarkOrderPaidButton
                   disabled={isWriting || isFetching || isPaused}
                   onMarkPaid={() => updateStatus({ id: order.id, status: 'paid' })}
@@ -119,6 +123,6 @@ export function OrdersList({ cacheScope }: { cacheScope: string }) {
 }
 ```
 
-Retain previously loaded rows on transient failures and offer a retry. Hide denied results on `403` and all lists in the expired scope on `401`. Keep write feedback in the list across filter changes, and block further writes while a write or refresh is pending. [Order update example](../5-order-mutation.md)
+Retain authorized rows on transient read failures and offer a retry. The module-wide read gate hides all rows on GET 403 or current-session 401. PATCH 403 preserves authorized reads but hides writes. Ambiguous writes remain locked until the central recovery flow reconciles the result; the sample does not implement that flow. Pending writes and refreshes disable write controls. [Order update example](../5-order-mutation.md)
 
 [Back to business modules](./modules.md)

@@ -1,6 +1,6 @@
 # Shared Module State (`stores/`)
 
-Use the project's state solution for UI state shared by multiple components. The [query hook](./module-hooks.md) owns API results and loading state.
+Use the project's state solution for UI state shared by multiple components. The [query hook](./module-hooks.md) owns API results and loading state in this example; reuse the project's data solution and do not duplicate fetched data in UI stores.
 
 - **React Context with `useState` or `useReducer`** fits state shared within one component tree. The example gives each provider its own order filter. [React Context](https://react.dev/learn/scaling-up-with-reducer-and-context)
 - **Zustand** can provide selectors for individual state values. If initial state depends on the request or the store belongs to one route, create a separate store and pass it through Context. [Zustand with Next.js](https://zustand.docs.pmnd.rs/learn/guides/nextjs)

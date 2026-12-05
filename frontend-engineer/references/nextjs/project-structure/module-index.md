@@ -1,6 +1,6 @@
 # Module Entry Point (`index.ts`)
 
-Export the module's public API from `index.ts` so callers have a stable import path.
+Export only intentional public API from `index.ts` where this matches project conventions. Separate client-safe and server-only entry points; avoid internal imports through the module's own barrel.
 
 `src/modules/orders/index.ts`
 
@@ -8,7 +8,7 @@ Export the module's public API from `index.ts` so callers have a stable import p
 export { OrderListView } from './views/order-list-view'
 ```
 
-Use the project's server-side `requireSession()` and adapt its import and fields as needed. `cacheEpoch` is a non-secret login identifier that stays stable until the next sign-in. The API authorizes each request.
+Use the project's server-side `requireSession()` and adapt its import and fields as needed. `cacheEpoch` is a non-secret access-generation identifier supplied by the trusted session/access owner. It changes on login, tenant activation (including A → B → A), or permission-context change. It is stable within one access context. The API authorizes each request. The example assumes central generation/cleanup and recovery are supplied by the app.
 
 `src/app/(private)/orders/page.tsx`
 

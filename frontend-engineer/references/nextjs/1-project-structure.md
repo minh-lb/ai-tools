@@ -1,5 +1,7 @@
 # Project Structure
 
+Default App Router layout for new code when the project has no established convention. Preserve existing paths and router; create directories only as needed. See [module dependencies](./7-module-boundaries.md).
+
 ```text
 nextjs-project/
 ├── public/

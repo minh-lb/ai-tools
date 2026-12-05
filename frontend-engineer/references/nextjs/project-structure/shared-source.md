@@ -14,7 +14,7 @@ Keep business-specific code in its [module](./modules.md). Use these directories
 
 ## HTTP client
 
-Use the project SDK when it covers the endpoint. Otherwise reuse its Axios client or configure one in `lib/`. Install Axios only if needed. [Axios instances](https://axios.rest/pages/advanced/create-an-instance)
+Use the project SDK when it covers the endpoint. Otherwise reuse its Axios client or configure one in `lib/`. Do not add Axios solely to match this example; use the installed HTTP mechanism or native fetch where suitable. [Axios instances](https://axios.rest/pages/advanced/create-an-instance)
 
 `src/lib/api-client.ts`
 
@@ -30,7 +30,7 @@ This browser client resolves `/orders` to the same-origin `/api/orders`. Server 
 
 ## React Query
 
-Reuse the app's React Query version, `QueryClient`, and provider. Adapt the examples to the installed API. If React Query is needed and absent, install a compatible version. The examples use v5 (`npm install @tanstack/react-query@5` with npm).
+Reuse the app's React Query version, `QueryClient`, and provider. Adapt the examples to the installed API. The examples use v5. If absent, prefer existing framework/data facilities; add a compatible dependency only when justified and authorized by project policy or the user. Use the project's package manager.
 
 `src/providers/query-provider.tsx`
 
@@ -70,7 +70,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 }
 ```
 
-Scope private data by the verified user, tenant, and non-secret login identifier. Keep access tokens and secrets out of keys. On session changes, unmount the old screen, cancel reads, and clear `orderKeys.scope(cacheScope)` before rendering the new session. Late callbacks retain their original scope, and `401` updates only the marker captured at dispatch. [Route scope](./module-index.md) · [QueryClient](https://tanstack.com/query/latest/docs/framework/react/reference/classes/QueryClient)
+Scope private data by verified identity, tenant and non-secret access generation. Keep secrets out of keys. The central access owner must gate rendering during transitions, cancel reads, remove affected private queries and persisted copies and reset private UI state before enabling a new generation. Never reuse a generation on A → B → A. Scope write callbacks and ignore obsolete results. The example's cache-only access gate does not replace trusted auth or server authorization; do not persist its marker or mutation variables. [Route scope](./module-index.md) · [QueryClient](https://tanstack.com/query/latest/docs/framework/react/reference/classes/QueryClient)
 
 ## Mock API
 

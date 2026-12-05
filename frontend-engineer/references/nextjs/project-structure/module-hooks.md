@@ -1,6 +1,6 @@
 # Module Hooks (`hooks/`)
 
-`useOrders(cacheScope, status)` connects the [orders service](./module-service.md) to the view through the [app's React Query provider](./shared-source.md#react-query).
+This React Query v5 example assumes a GET 403 denies the module read scope (unknown scope also fails closed). PATCH 403 denies module writes, not authorized reads. Use the app's central access owner instead of this illustrative cache gate when available. Recovery requires trusted authorization and a fresh generation; the example does not implement login or permission rechecking.
 
 `hooks/order-query-keys.ts`
 
@@ -12,7 +12,7 @@ const orderLists = (cacheScope: string) => [...orderScope(cacheScope), 'list'] a
 
 export const orderKeys = {
   scope: orderScope,
-  sessionExpired: (cacheScope: string) => [...orderScope(cacheScope), 'session-expired'] as const,
+  access: (cacheScope: string) => [...orderScope(cacheScope), 'access'] as const,
   update: (cacheScope: string) => [...orderScope(cacheScope), 'update'] as const,
   lists: orderLists,
   list: (cacheScope: string, { status }: { status: OrderStatus }) =>
@@ -23,25 +23,68 @@ export const orderKeys = {
 `hooks/order-session-cache.ts`
 
 ```ts
-import type { QueryClient } from '@tanstack/react-query'
+'use client'
+
+import { skipToken, useQuery, type QueryClient } from '@tanstack/react-query'
 
 import { orderKeys } from './order-query-keys'
 
+type AccessState = {
+  sessionExpired: boolean
+  readDenied: boolean
+  writeDenied: boolean
+  writeUncertain: boolean
+  uncertainOrderId: string | null
+}
+type AccessFlag = 'sessionExpired' | 'readDenied' | 'writeDenied' | 'writeUncertain'
+const initialAccess: AccessState = {
+  sessionExpired: false, readDenied: false, writeDenied: false, writeUncertain: false,
+  uncertainOrderId: null,
+}
+
+export function useOrderAccess(cacheScope: string) {
+  return useQuery<AccessState>({
+    queryKey: orderKeys.access(cacheScope),
+    queryFn: skipToken,
+    initialData: initialAccess,
+    placeholderData: () => undefined,
+    gcTime: Infinity,
+  }).data ?? initialAccess
+}
+
 export function getOrderSessionMarker(queryClient: QueryClient, cacheScope: string) {
   return queryClient.getQueryCache().find({
-    queryKey: orderKeys.sessionExpired(cacheScope),
-    exact: true,
+    queryKey: orderKeys.access(cacheScope), exact: true,
   })
 }
 
-export function expireOrderSession(
+export function getOrderAccess(queryClient: QueryClient, cacheScope: string) {
+  return queryClient.getQueryData<AccessState>(orderKeys.access(cacheScope))
+}
+
+export function markOrderAccess(
   queryClient: QueryClient,
   cacheScope: string,
-  startedWith: ReturnType<typeof getOrderSessionMarker>,
+  marker: ReturnType<typeof getOrderSessionMarker>,
+  flag: AccessFlag,
+  uncertainOrderId?: string,
 ) {
-  if (!startedWith || startedWith !== getOrderSessionMarker(queryClient, cacheScope)) return
+  if (!marker || marker !== getOrderSessionMarker(queryClient, cacheScope)) return
+  queryClient.setQueriesData<AccessState>({ queryKey: marker.queryKey, exact: true },
+    current => current ? {
+      ...current, [flag]: true,
+      ...(flag === 'writeUncertain' && uncertainOrderId ? { uncertainOrderId } : {}),
+    } : current)
 
-  queryClient.setQueriesData<boolean>({ queryKey: startedWith.queryKey, exact: true }, true)
+  if (flag === 'sessionExpired' || flag === 'readDenied') {
+    const filters = { queryKey: orderKeys.lists(cacheScope) }
+    // Lock rendering before cancel/eviction; never clear the access gate here.
+    void queryClient.cancelQueries(filters).then(() => {
+      if (marker === getOrderSessionMarker(queryClient, cacheScope)) {
+        queryClient.removeQueries(filters)
+      }
+    })
+  }
 }
 ```
 
@@ -50,53 +93,50 @@ export function expireOrderSession(
 ```ts
 'use client'
 
-import { skipToken, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 
 import { getOrderAccessStatus, getOrders } from '../services/orders'
 import type { Order, OrderStatus } from '../types/order'
 import { orderKeys } from './order-query-keys'
-import { expireOrderSession, getOrderSessionMarker } from './order-session-cache'
-
-type OrderListResult = { state: 'ready'; orders: Order[] } | { state: 'forbidden' }
+import { getOrderSessionMarker, markOrderAccess, useOrderAccess } from './order-session-cache'
 
 export function useOrders(cacheScope: string, status: OrderStatus) {
   const queryClient = useQueryClient()
-  const sessionKey = orderKeys.sessionExpired(cacheScope)
-  const { data: sessionExpired = false } = useQuery<boolean>({
-    queryKey: sessionKey,
-    queryFn: skipToken,
-    placeholderData: () => undefined,
-    gcTime: Infinity,
-  })
-
-  const query = useQuery<OrderListResult>({
+  const access = useOrderAccess(cacheScope)
+  const query = useQuery<Order[]>({
     queryKey: orderKeys.list(cacheScope, { status }),
-    enabled: !sessionExpired,
+    enabled: !access.sessionExpired && !access.readDenied,
     placeholderData: () => undefined,
     queryFn: async ({ signal }) => {
-      const sessionMarker = getOrderSessionMarker(queryClient, cacheScope)
+      const marker = getOrderSessionMarker(queryClient, cacheScope)
+      const current = getOrderAccess(queryClient, cacheScope)
+      if (!marker || !current || current.sessionExpired || current.readDenied) {
+        throw new Error('Order reads are locked')
+      }
       try {
-        return { state: 'ready', orders: await getOrders({ status, signal }) }
+        return await getOrders({ status, signal })
       } catch (error) {
-        const accessStatus = getOrderAccessStatus(error)
-        if (accessStatus === 401) {
-          expireOrderSession(queryClient, cacheScope, sessionMarker)
-        }
-        if (accessStatus !== undefined) return { state: 'forbidden' }
+        const code = getOrderAccessStatus(error)
+        if (code === 401) markOrderAccess(queryClient, cacheScope, marker, 'sessionExpired')
+        if (code === 403) markOrderAccess(queryClient, cacheScope, marker, 'readDenied')
         throw error
       }
     },
     networkMode: 'offlineFirst',
-    retry: (failureCount) => failureCount < 3,
+    retry: (count, error) => {
+      const current = getOrderAccess(queryClient, cacheScope)
+      return !!current && !current.sessionExpired && !current.readDenied &&
+        getOrderAccessStatus(error) === undefined && count < 3
+    },
   })
-
-  return { query, sessionExpired }
+  return { query, access }
 }
 ```
 
-- **Cache scope.** Keys include access scope and status. [Order updates](../5-order-mutation.md) invalidate scoped lists. Active queries refetch by default, while inactive ones become stale. [Query keys](https://tanstack.com/query/latest/docs/framework/react/guides/query-keys) · [Query invalidation](https://tanstack.com/query/latest/docs/framework/react/guides/query-invalidation)
-- **Fetch behavior.** Forward `signal`, disable inherited placeholder data across filters, and use `offlineFirst` to allow one attempt offline and pause retries. [Query cancellation](https://tanstack.com/query/latest/docs/framework/react/guides/query-cancellation) · [Network mode](https://tanstack.com/query/latest/docs/framework/react/guides/network-mode)
-- **Denied access.** A `403` replaces old rows with `forbidden`, which survives transient errors until an authorized read succeeds. A `401` locks all lists in the scope through a cache-only marker read with `skipToken`. Use the project's central auth state or SDK error type where applicable. [Session cache cleanup](./shared-source.md#react-query)
-- **Late responses.** Each request captures its marker. When cache cleanup recreates the same key, `expireOrderSession()` ignores a `401` tied to the previous marker.
+- Keys include identity/access generation and filter. Forward cancellation and do not display placeholder data from another filter.
+- The shared access gate hides all affected cached reads immediately on module-wide denial or session expiry; cancellation/eviction follows. Gate state survives route remount until the central access owner retires the generation. Do not persist this illustrative gate or private cache.
+- For explicitly filter-specific GET 403, replace only that query's data with a denied result and retain that denial across transient failures until an authorized read succeeds; do not use the module-wide handler unchanged.
+- A fresh authorization check and generation are required for recovery. A successful unrelated GET does not clear a locked module. Late callbacks compare the captured marker and cannot affect a replacement generation.
+- See [security](../11-security.md), [route scope](./module-index.md), and [React Query provider](./shared-source.md#react-query).
 
 [Back to business modules](./modules.md)

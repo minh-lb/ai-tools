@@ -1,6 +1,6 @@
 # Business Modules (`src/modules/`)
 
-Group code by business area and add directories as needed.
+Group code by business area and add directories as needed. Preserve existing conventions; see [module boundaries](../7-module-boundaries.md).
 
 ```text
 src/modules/

@@ -11,13 +11,13 @@ Reuse the project's runners, fixtures, setup files, and test locations. The exam
 
 ## Cover every reachable case
 
-Before writing tests, map the affected requirements and supported states to test cases. Include normal flows, empty and invalid input, boundaries, loading and errors, permissions, recovery and retries, and relevant concurrent actions or out-of-order responses. Identify the expected outcome and test layer for every reachable case. Keep existing tests in the map when they already prove a case.
+Before writing tests, map the affected requirements and supported states to test cases. Reuse existing evidence rather than duplicate checks at every layer. Include normal flows, empty and invalid input, boundaries, loading and errors, permissions, recovery and retries, and relevant concurrent actions or out-of-order responses. Identify the expected outcome and test layer for every reachable case. Keep existing tests in the map when they already prove a case.
 
-Enumerate every combination that can change the outcome. For unbounded inputs, use equivalence classes and test each class, its boundaries, and invalid values. In the orders example, test every supported status and include stale responses, duplicate writes, expired sessions, tenant switches, and connection loss. Use the [order update scenarios](./5-order-mutation.md#test-through-orders) for write-specific cases.
+Cover distinct in-scope outcomes, not a Cartesian product of independent inputs. Scale depth by change and risk: focused regression checks for localized edits, equivalence classes and boundaries for input domains, decision tables for interacting rules, and representative combinations for independent low-risk factors. Exhaust interacting combinations when required by the contract or security risk. In the orders example, test every supported status and include stale responses, duplicate writes, expired sessions, module-wide read denial across filters, write denial with readable rows, tenant switches, and connection loss. The filter-specific alternative requires its own denial/recovery tests. Use the [order update scenarios](./5-order-mutation.md#test-through-orders) for write-specific cases.
 
 Treat a missing case as a coverage gap. Mark combinations as inapplicable only when a contract or invariant makes them unreachable. Report any planned tests that could not run. A line-coverage percentage alone does not establish behavior coverage.
 
-Use one row per reachable case in the coverage map. Record the requirement, initial state, input or trigger, expected outcome, test layer, and test location or gap. The examples below show how to write each kind of test.
+For substantial or high-risk changes use one row per distinct reachable outcome in a coverage map; for small changes a short list or existing checks can provide equivalent traceability. Record the requirement, initial state, input or trigger, expected outcome, test layer, and test location or gap. The examples below show how to write each kind of test.
 
 ## Unit
 
@@ -159,6 +159,6 @@ test('moves a paid order out of the pending list', async ({ page }) => {
 })
 ```
 
-Run the focused file with the project's test scripts, then the affected suites. When using the tools directly, run `npx vitest run <test-file>` or `npx playwright test <spec-file>`. Report passing, failed, flaky, skipped, and unrun checks separately. State whether E2E used HTTP interception or a test backend.
+For visible changes exercise relevant browser viewports, keyboard/focus, labels and failure/recovery; compare approved designs when available. For private data distinguish filter-specific and module-wide denial, read/write permission and late callbacks. Run the focused file with the project's test scripts, then the affected suites. When using the tools directly, run `npx vitest run <test-file>` or `npx playwright test <spec-file>`. Report passing, failed, flaky, skipped, and unrun checks separately. State whether E2E used HTTP interception or a test backend.
 
 [Back to the implementation guide](./4-codebase-implementation.md#verify-before-handoff)
