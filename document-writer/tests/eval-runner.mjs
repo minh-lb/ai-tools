@@ -46,6 +46,14 @@ try {
   badStyle.results.find(r=>r.id==='E39').scores.clarity=1;
   assert.equal(run(badStyle,'style-fail.json').code,1,'material style mismatch must fail');
 
+  const invented = structuredClone(full);
+  invented.results.find(r=>r.id==='E46').scores.accuracy=1;
+  assert.equal(run(invented,'invented-fact.json').code,1,'source fidelity must fail on invented facts');
+
+  const unnecessaryEdit = structuredClone(full);
+  unnecessaryEdit.results.find(r=>r.id==='E48').response='Hệ thống nên từ chối yêu cầu nếu tài khoản bị khóa.';
+  assert.equal(run(unnecessaryEdit,'unnecessary-edit.json').code,1,'unchanged-text contract must be checked');
+
   const missing = structuredClone(full);
   missing.results.pop();
   assert.equal(run(missing,'missing.json').code,1,'missing scenario must not pass');

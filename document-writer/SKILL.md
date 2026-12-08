@@ -44,7 +44,9 @@ Use an explicit user length limit when given; otherwise avoid arbitrary word cou
 - State actor, action, condition, and effect when relevant. Avoid vague promotional claims, boilerplate, and repetitive wording (e.g. "plays a crucial role", "đóng vai trò quan trọng").
 - In Vietnamese, use natural Vietnamese for general prose and keep English technical terms that readers already use or need to recognize or look up. Use familiar Vietnamese wording when the original term is unnecessary. If an English term is necessary and may be unfamiliar, explain it briefly in Vietnamese at first use. Follow the requested glossary, use terms consistently, and preserve exact field names, endpoints, commands, and error codes.
 - Use prose for connected ideas, bullets for distinct items, tables for meaningful comparisons, and headings only for useful navigation.
-- When human-written samples are provided, adapt their phrasing, structure, and depth without importing their facts or copying passages. Never fabricate personal experience. Do not require samples to proceed.
+- When human-written samples are provided, adapt their phrasing, structure, and depth without importing their facts, opinions, experiences, or copying passages. Never fabricate personal experience. Do not require samples to proceed.
+- Remove formulaic emphasis (staged openers, empty contrasts and dramatic conclusions), mechanical rhythm, unsupported praise or authority, decorative formatting and repeated shared context. Edit for the reader, not for AI detection. Keep meaningful contrasts, emphasis, uncertainty, evidence, and deliberate style choices.
+- For rewriting, compare against the actual source. Add no new factual or personal claims, even if they seem plausible or familiar, unless the user requests enrichment and the additions are grounded in verified sources. Flag missing facts instead of filling them in. Consult [natural writing patterns](references/natural-writing-patterns.md) for substantial prose revisions or persistent formulaic style; do not load it for routine answers.
 
 ## Adaptive Writing Style
 
@@ -70,8 +72,8 @@ Use an explicit user length limit when given; otherwise avoid arbitrary word cou
 Perform one proportionate pass before delivery:
 
 - At document level: remove optional sections that have no distinct purpose; consolidate duplicated facts and requirements across sections; ensure references resolve and are sufficient for the intended reader.
-- At paragraph/sentence level: remove filler and repeated ideas; replace vague wording with specific statements. Check natural flow, appropriate register, consistent terminology, and useful headings, bullets, or tables. Fix material friction, not personal stylistic preferences.
-- Verify mandatory coverage, source fidelity, evidence, uncertainty, and exact output constraints. Fix substantive gaps against sources, not by inventing content. Keep required headings even if a different structure would be shorter.
+- At paragraph/sentence level: identify material formulaic patterns, rewrite affected passages rather than swapping individual words, and check flow, register, terminology, and formatting. Do not treat an isolated stylistic signal as proof of a problem. Leave already-clear text unchanged when editing; protect quotations, code, commands, data, metadata, link targets, normative wording and required structure.
+- Verify mandatory coverage, source fidelity, evidence, uncertainty, and exact output constraints against the source after stylistic edits. Check for added or dropped claims, actors, conditions, exceptions, quantities, negation, sequence and obligation levels. Fix substantive gaps against sources, not by inventing content. Keep required headings even if a different structure would be shorter.
 - Simulate the intended reader: can they understand what matters, interpret the conditions correctly, and decide or act without material follow-up? Fix comprehension gaps from available evidence.
 - Deliver only the requested result. Skip cosmetic rewriting if already clear or exact. Do not edit files for review-only requests.
 

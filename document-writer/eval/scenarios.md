@@ -1,6 +1,6 @@
 # Behavior Evaluation — Plain Language and Noise Filtering
 
-**Source of truth:** [cases.json](cases.json) contains 43 prompts (E01–E43), including Vietnamese, long noisy inputs, preservation of business conditions, exact-output contracts and untrusted quotes.
+**Source of truth:** [cases.json](cases.json) contains 49 prompts (E01–E49), including Vietnamese, long noisy inputs, preservation of business conditions, exact-output contracts and untrusted quotes.
 
 | Group | Cases | What they challenge |
 |---|---|---|
@@ -12,6 +12,7 @@
 | Adaptive depth and reader expertise | E23, E24, E28, E29 | Brief when sufficient; complete for consequential decisions; one-line contract |
 | Document-level economy | E30–E38 | Complete multi-domain SRS/design/runbook; section deduplication; mandatory structure, standalone coverage and reader effort |
 | Adaptive writing style | E39–E43 | Business prose, normative SRS, expert technical design, English README, nontechnical guide |
+| Natural writing and source preservation | E44–E49 | Staged emphasis, meaningful contrasts, no invented details, exact Markdown/literals, no unnecessary edits, voice without imported facts |
 | Conversational continuity and judgment | E25, E26, E27 | Use prior-turn context without repetition and challenge unsafe assumptions |
 
 ## Evaluation workflow
@@ -29,7 +30,7 @@ For Vietnamese terminology, check E41 and E43 together. E41 should preserve tech
 
 ## Input format
 
-Store a JSON file containing all 43 results. Each item needs a real response and human-review scores:
+Store a JSON file containing all 49 results. Each item needs a real response and human-review scores:
 
 ```json
 {
