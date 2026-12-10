@@ -9,7 +9,6 @@ license: MIT
 metadata:
   version: "1.3.0"
   language: "vi"
-  inspiration: "https://github.com/blader/humanizer"
 ---
 
 # VI Humanizer
