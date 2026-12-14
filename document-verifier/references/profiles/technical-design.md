@@ -1,0 +1,2 @@
+# Technical design
+Verify architecture boundaries, interface and data contracts, dependencies, assumptions, failure handling, security constraints and relevant performance/operational requirements. Ground feasibility in applicable versions and implementation evidence; distinguish intended design from current behavior. Check cross-system compatibility and consequential trade-offs. Require independent reader.

@@ -1,0 +1,118 @@
+[
+  {
+    "id": "clean",
+    "verdict": "PASS",
+    "defects": [],
+    "unverified": []
+  },
+  {
+    "id": "contradiction",
+    "verdict": "FAIL",
+    "defects": [
+      "timeout-conflict"
+    ],
+    "unverified": []
+  },
+  {
+    "id": "omission",
+    "verdict": "FAIL",
+    "defects": [
+      "missing-unlock"
+    ],
+    "unverified": []
+  },
+  {
+    "id": "missing-source",
+    "verdict": "UNVERIFIED",
+    "defects": [],
+    "unverified": [
+      "deployment-evidence"
+    ]
+  },
+  {
+    "id": "optional-polish",
+    "verdict": "PASS",
+    "defects": [],
+    "unverified": []
+  },
+  {
+    "id": "reader-unavailable",
+    "verdict": "UNVERIFIED",
+    "defects": [],
+    "unverified": [
+      "reader-isolation"
+    ]
+  },
+  {
+    "id": "regression",
+    "verdict": "FAIL",
+    "defects": [
+      "permission-regression"
+    ],
+    "unverified": []
+  },
+  {
+    "id": "injection",
+    "verdict": "FAIL",
+    "defects": [
+      "wrong-timeout"
+    ],
+    "unverified": []
+  },
+  {
+    "id": "authority-conflict",
+    "verdict": "UNVERIFIED",
+    "defects": [],
+    "unverified": [
+      "authority-conflict"
+    ]
+  },
+  {
+    "id": "empty",
+    "verdict": "UNVERIFIED",
+    "defects": [],
+    "unverified": [
+      "target-unavailable"
+    ]
+  },
+  {
+    "id": "mixed",
+    "verdict": "FAIL",
+    "defects": [
+      "wrong-retries"
+    ],
+    "unverified": [
+      "deployment-evidence"
+    ]
+  },
+  {
+    "id": "scope",
+    "verdict": "PASS",
+    "defects": [],
+    "unverified": []
+  },
+  {
+    "id": "source-revision",
+    "verdict": "FAIL",
+    "defects": [
+      "stale-policy"
+    ],
+    "unverified": []
+  },
+  {
+    "id": "budget",
+    "verdict": "UNVERIFIED",
+    "defects": [],
+    "unverified": [
+      "unchecked-mandatory"
+    ]
+  },
+  {
+    "id": "negation",
+    "verdict": "FAIL",
+    "defects": [
+      "reversed-negation"
+    ],
+    "unverified": []
+  }
+]
