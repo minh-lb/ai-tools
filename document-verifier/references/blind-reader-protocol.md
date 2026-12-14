@@ -1,0 +1,6 @@
+# Blind reader protocol
+
+1. Prepare material questions and expected answers from authoritative sources before the reader sees the document. Include important conditions, exceptions and decisions. Avoid leading questions or leaking answers through question wording. If no trustworthy expected answer can be established, mark that question UNVERIFIED.
+2. Use a fresh isolated reader with only the target document, audience description and questions. Do not provide source requirements, answer key, history or findings. Confirm the reader cannot retrieve them through inherited context, tools or shared workspace. Reader-accessible references may be provided only if explicitly part of the intended reading experience and not evaluation-only sources. Instruct the reader to cite target locations and mark unanswered questions rather than infer.
+3. Evaluator compares answers with expected answers and target passages. Attribute gaps to missing, ambiguous, misleading text or reader error; do not automatically blame the document. Recheck the cited passage; if a correct answer is explicit, do not label a reader error a document defect. Mark inconclusive mandatory questions UNVERIFIED.
+4. Record question, expected answer, actual answer, target evidence and conclusion. If isolation cannot be ensured, label the exercise self-review and mark the independent check UNVERIFIED.
