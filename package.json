@@ -1,6 +1,6 @@
 {
   "name": "@minhluudev/ai-tools",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "CLI to install AI skills from GitHub branches for Codex, Claude, and Pi.",
   "license": "MIT",
   "type": "module",
