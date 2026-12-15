@@ -16,7 +16,7 @@ When using this skill, keep these instructions in context before Git actions, in
 - **Inspection:** inspect the working tree, staged changes, history, refs, or remotes.
 - **Commit:** commit, amend, review a commit message, prepare a squash message, or split staged changes.
 - **Branch:** create, name, sync, or validate a branch.
-- **PR / merge:** prepare or open a PR/MR, review merge readiness, or handle integration conventions.
+- **PR / merge:** prepare or open a PR/MR, respond to review comments, review merge readiness, or handle integration conventions.
 - **Release:** cut, stabilize, finalize, or roll back a release.
 - **Conflict:** resolve a merge conflict.
 - **Worktree:** create, list, use, or remove a worktree.
@@ -45,6 +45,45 @@ For an explicitly authorized commit, read [commit and PR contracts](references/c
 ## PR / MR Preparation
 
 For PR/MR drafting or creation, read [commit and PR contracts](references/commit-pr-contracts.md) and [merge strategy](references/merge-strategy.md). Preview the full diff-backed title, description and endpoints; obtain required approvals before remote writes.
+
+## PR / MR Comments and Replies
+
+Apply to GitHub PRs and GitLab MRs, including inline replies and automated or delegated workflows. Use the following three concise reply templates in the user's preferred language (Vietnamese by default); replace placeholders with verified facts, and omit irrelevant fields.
+
+**Fixed**
+
+```markdown
+✅ **Đã xử lý**
+
+- Thay đổi: [What changed]
+- Xác minh: [Actual check and result]
+- Commit: [Commit SHA]
+```
+
+Use only after the fix is verified. Include a real commit SHA when available and screenshot/video evidence for UI changes where applicable. Never invent evidence or claim a check passed if it was not run.
+
+**Not applied**
+
+```markdown
+**Không áp dụng:** [Reason and technical evidence]
+```
+
+**Clarification needed**
+
+```markdown
+**Cần làm rõ:** [Specific question]
+```
+
+Do not repeat the reviewer's comment or post routine progress updates. For unresolved issues without sufficient evidence, report the gap to the user rather than mislabeling the reply as fixed.
+
+Before posting ANY comment or reply:
+
+1. Preview the exact complete text of each proposed comment/reply, the PR/MR link, and its intended thread or inline location. Multiple replies may be previewed together.
+2. Wait for explicit user confirmation of the previewed content and targets. A request to fix or review, prior approval, or silence is not publication consent. Do not post until confirmed.
+3. Recheck the target, thread, and relevant revision. If content, destination, or relevant review snapshot changes, preview again and obtain fresh confirmation.
+4. Post only the confirmed content. Resolving threads or approving a PR/MR requires separate explicit permission. Verify the published text and location; report failures or unposted drafts accurately.
+
+When the reviewer skill is involved, also follow its publication consent requirements.
 
 ## Scope Boundaries
 
