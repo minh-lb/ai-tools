@@ -415,13 +415,16 @@ test("loadSelectionCatalog includes curated local skills in installer choices", 
     catalog.skills.map((skill) => skill.id),
     [
       "developer",
+      "document-verifier",
       "document-writer",
+      "frontend-engineer",
       "generate-flow",
       "git-workflow",
       "reviewer",
       "solutions-architect",
       "task-creator",
-      "tester"
+      "tester",
+      "vi-humanizer"
     ]
   );
 
@@ -438,13 +441,37 @@ test("loadSelectionCatalog includes curated local skills in installer choices", 
   );
 
   assert.deepEqual(
+    catalog.skills.find((skill) => skill.id === "document-verifier"),
+    {
+      id: "document-verifier",
+      label: "Document Verifier",
+      description: "Verify documents against authoritative requirements and evidence, assess comprehension, and report actionable defects using risk- and cost-aware checks. Use for document verification, review, audit, acceptance, or re-verification; not drafting or editing.",
+      sourceBranch: "agent-skills",
+      sourcePath: "document-verifier",
+      targets: undefined
+    }
+  );
+
+  assert.deepEqual(
     catalog.skills.find((skill) => skill.id === "document-writer"),
     {
       id: "document-writer",
       label: "Document Writer",
-      description: "Apply when writing, explaining, summarizing, rewriting, or presenting user-facing answers and technical documents. Make content relevant, plain-language, concise, accurate, and easy for a non-developer to understand and review. This is a communication/output quality skill, not a document-planning workflow.",
+      description: "Apply when writing, explaining, summarizing, rewriting, or presenting user-facing answers and technical documents. Produce the minimum sufficient content for the intended reader without losing required detail. This is a communication/output quality skill, not a document-planning workflow.",
       sourceBranch: "agent-skills",
       sourcePath: "document-writer",
+      targets: undefined
+    }
+  );
+
+  assert.deepEqual(
+    catalog.skills.find((skill) => skill.id === "frontend-engineer"),
+    {
+      id: "frontend-engineer",
+      label: "Frontend Engineer",
+      description: "Implement, debug, refactor, or test frontend behavior in existing Next.js applications, including routing, components, data, forms, UI, and browser verification.",
+      sourceBranch: "agent-skills",
+      sourcePath: "frontend-engineer",
       targets: undefined
     }
   );
@@ -466,7 +493,7 @@ test("loadSelectionCatalog includes curated local skills in installer choices", 
     {
       id: "git-workflow",
       label: "Git workflow",
-      description: "Use when handling Git branches, commits, pushes, PR/MRs, merges, conflicts, releases, or worktrees. Load before every Git operation, including read-only checks; require explicit permission for commits and pushes.",
+      description: "Handle Git inspection, branches, commits, pushes, PR/MRs, merges, conflicts, releases, and worktrees. Require explicit permission for commits and pushes.",
       sourceBranch: "agent-skills",
       sourcePath: "git-workflow",
       targets: undefined
@@ -478,7 +505,7 @@ test("loadSelectionCatalog includes curated local skills in installer choices", 
     {
       id: "reviewer",
       label: "Reviewer",
-      description: "Use only when reviewer is explicitly requested for code, technical documents, GitHub PRs, GitLab MRs, or a named workflow handoff.",
+      description: "Review code, technical documents, GitHub PRs, or GitLab MRs when the reviewer skill is explicitly invoked or named in a read-only handoff.",
       sourceBranch: "agent-skills",
       sourcePath: "reviewer",
       targets: undefined
@@ -521,4 +548,15 @@ test("loadSelectionCatalog includes curated local skills in installer choices", 
     }
   );
 
+  assert.deepEqual(
+    catalog.skills.find((skill) => skill.id === "vi-humanizer"),
+    {
+      id: "vi-humanizer",
+      label: "Vietnamese Humanizer",
+      description: "Use when editing spoken or written Vietnamese, including conversations, chat, speeches, emails, reports, and technical or business documents; when prose sounds artificial, translated, verbose, or uses inappropriate Vietnamese forms of address. Supports mixed Vietnamese-English technical text.",
+      sourceBranch: "agent-skills",
+      sourcePath: "vi-humanizer",
+      targets: undefined
+    }
+  );
 });
