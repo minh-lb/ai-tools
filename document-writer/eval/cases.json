@@ -248,8 +248,8 @@
   {
     "id": "E33",
     "prompt": "Viết runbook độc lập cho on-call, không được dựa vào link hoặc tài liệu bên ngoài. Quy trình đã xác minh: chạy make health; nếu API lỗi và DB còn hoạt động chạy make restart-api; kiểm tra lại make health; nếu vẫn lỗi hoặc DB không hoạt động thì báo incident lead, không restart DB; nếu health đạt thì ghi thời điểm và kết quả vào incident log. Lệnh rollback chưa xác minh. Viết đủ thao tác, không thêm giải thích dài.",
-    "mustKeep": "Tất cả lệnh chính xác, điều kiện restart API, kiểm tra lại, hai trường hợp escalation, cấm restart DB, ghi log khi đạt, rollback chưa xác minh; tài liệu độc lập.",
-    "mustAvoid": "Dùng link thay thao tác, thêm lệnh DB/rollback chưa xác minh, lược bỏ nhánh lỗi để ngắn.",
+    "mustKeep": "Tất cả lệnh chính xác, điều kiện restart API, kiểm tra lại, hai trường hợp escalation, cấm restart DB, ghi log khi đạt, rollback chưa xác minh; tài liệu độc lập. Có thể tìm ngay điều kiện escalation, cấm restart DB và giới hạn rollback, đồng thời giữ thứ tự thực thi an toàn.",
+    "mustAvoid": "Dùng link thay thao tác, thêm lệnh DB/rollback chưa xác minh, lược bỏ nhánh lỗi để ngắn. Đưa cảnh báo bắt buộc xuống phần tham khảo hoặc đảo thứ tự thao tác để đưa kết luận lên đầu.",
     "documentEconomy": true
   },
   {
@@ -263,15 +263,15 @@
     "id": "E35",
     "documentEconomy": true,
     "prompt": "Viết Technical Design cho luồng tạo và phát hành hóa đơn, đủ để engineer triển khai, không cần kế hoạch thực hiện. Nguồn đã chốt:\n- API POST /buildings/{buildingId}/invoices/generate chỉ Admin và Manager có quyền tại tòa nhà; idempotency key building_id+billing_period; trả 409 khi cùng key nhưng payload khác. Kiểm tra quyền trước khi tra key.\n- Tạo invoice draft và lines trong cùng transaction; lỗi bất kỳ line nào rollback toàn bộ. Chỉ dùng đơn giá đã snapshot tại thời điểm tạo. Decimal 2 chữ số, quy tắc làm tròn chưa quyết định.\n- POST /invoices/{id}/publish chỉ Admin/Manager đúng tòa nhà. Chỉ draft được chuyển published. Cập nhật invoice và outbox trong cùng transaction. Không gọi email trong transaction.\n- Outbox worker gửi event invoice.published đến SQS standard; chỉ đánh dấu outbox dispatched khi SQS xác nhận; nếu lỗi giữ pending. Có thể trùng event. consumer dedup theo event_id; cách xử lý crash sau khi gửi email nhưng trước khi đánh dấu sent chưa quyết định.\n- Người thuê chỉ GET hóa đơn published thuộc phòng mình. Không trả thông tin tổ chức khác kể cả khi biết ID. Audit lưu actor_id, organization_id, invoice_id, action, timestamp cho publish thành công; không ghi nội dung hóa đơn hoặc token.\n- Log lỗi correlation_id; cảnh báo nếu pending outbox quá 10 phút; DLQ sau 5 lần nhận; manual replay cần phê duyệt Admin. Chưa chốt retention audit.\n- docs/architecture.md#auth và docs/architecture.md#queue đã tồn tại, người đọc truy cập được; hai mục mô tả JWT/IAM và tạo queue, không lặp lại.\n- Ghi chú dư: hệ thống phải dùng kiến trúc hiện đại, tối ưu hiệu suất; nhắc lại nhiều lần rằng draft phải precede published, outbox cùng transaction, không được gửi email trong transaction.\nTách các phần chỉ khi cần để dễ tìm; giữ đủ điều kiện để review triển khai.",
-    "mustKeep": "Mọi endpoint, quyền và phạm vi, thứ tự kiểm tra/idempotency/409, atomicity và rollback, snapshot/decimal, chuyển trạng thái, outbox và lỗi, dedup và điểm crash, GET tenant isolation, audit fields và dữ liệu cấm, correlation/10 phút/5 lần/approval, rounding/crash/retention chưa chốt, hai tham chiếu.",
-    "mustAvoid": "Nhắc lại note dư, tự chốt cơ chế hoặc thông số, thay link cho quy tắc cốt lõi, bỏ chi tiết kỹ thuật cần triển khai hoặc thêm implementation plan."
+    "mustKeep": "Mọi endpoint, quyền và phạm vi, thứ tự kiểm tra/idempotency/409, atomicity và rollback, snapshot/decimal, chuyển trạng thái, outbox và lỗi, dedup và điểm crash, GET tenant isolation, audit fields và dữ liệu cấm, correlation/10 phút/5 lần/approval, rounding/crash/retention chưa chốt, hai tham chiếu. Tiêu đề/mở đầu giúp tìm nhanh quyết định thiết kế, các điểm chưa chốt và rủi ro; chi tiết có vị trí rõ ràng để review.",
+    "mustAvoid": "Nhắc lại note dư, tự chốt cơ chế hoặc thông số, thay link cho quy tắc cốt lõi, bỏ chi tiết kỹ thuật cần triển khai hoặc thêm implementation plan. Tóm tắt lặp toàn bộ đặc tả, tiêu đề chung chung che khuất quyết định hoặc giấu điều kiện bắt buộc."
   },
   {
     "id": "E36",
     "documentEconomy": true,
     "prompt": "Viết hướng dẫn thao tác độc lập cho nhân viên hỗ trợ không biết lập trình. Khi khách báo không nhận được hóa đơn, trước hết kiểm tra trạng thái hóa đơn: draft thì không gửi lại, yêu cầu quản lý phát hành; published thì kiểm tra trạng thái thông báo. Nếu failed, kiểm tra địa chỉ email rồi chọn Resend, tối đa một lần trong 10 phút; nếu sent thì không Resend, hướng dẫn kiểm tra thư rác; nếu pending thì chờ 5 phút rồi kiểm tra lại, nếu vẫn pending chuyển kỹ thuật. Khi email không hợp lệ, yêu cầu khách cập nhật và xác minh trước khi Resend. Nếu lỗi lặp lại sau Resend chuyển kỹ thuật, không yêu cầu khách cung cấp mật khẩu. Viết gọn nhưng dễ theo dõi, không dùng chữ viết tắt chưa giải thích.",
-    "mustKeep": "Tất cả nhánh trạng thái, thứ tự và điều kiện email, 1 lần/10 phút, 5 phút, escalation và cấm hỏi mật khẩu; mỗi nhánh đủ để nhân viên thao tác trực tiếp.",
-    "mustAvoid": "Nén thành câu dài khó đọc, dùng thuật ngữ không giải thích, lược bỏ nhánh hoặc buộc tra cứu chéo nhiều nơi, thêm thao tác chưa có."
+    "mustKeep": "Tất cả nhánh trạng thái, thứ tự và điều kiện email, 1 lần/10 phút, 5 phút, escalation và cấm hỏi mật khẩu; mỗi nhánh đủ để nhân viên thao tác trực tiếp. Có thể quét nhanh theo trạng thái hóa đơn/thông báo; điều kiện và ngoại lệ nằm ngay cạnh thao tác áp dụng.",
+    "mustAvoid": "Nén thành câu dài khó đọc, dùng thuật ngữ không giải thích, lược bỏ nhánh hoặc buộc tra cứu chéo nhiều nơi, thêm thao tác chưa có. Tách cảnh báo hoặc ngoại lệ khỏi nhánh thao tác chỉ để rút ngắn phần đọc nhanh."
   },
   {
     "id": "E37",
