@@ -38,6 +38,14 @@ Use an explicit user length limit when given; otherwise avoid arbitrary word cou
 - Give essential context before complex concepts; keep related rules and exceptions together. Use consistent terminology and an example only when it resolves ambiguity.
 - Explicitly mark unresolved decisions. Never invent missing answers or expand the scope to address speculative questions.
 
+## Scannability and Layered Reading
+
+- Front-load the main message of each substantive section and paragraph. Use descriptive headings that convey the topic, decision, or outcome; preserve required headings and avoid implying an unresolved decision is settled.
+- Group related information into small, logical units. Make decisions, requirements, risks, unresolved issues, and next actions easy to find through headings and selective emphasis; avoid excessive bolding or fragmentation.
+- For long or complex documents, layer the content by reader need: essential takeaways (purpose, decisions, impact, material risks and open questions), supporting rationale, then detailed requirements, procedures, and evidence. Use a brief standalone overview only when it saves reading effort; keep details in their authoritative sections and link to them when useful. Never hide mandatory conditions, safety warnings, or exceptions from readers who need them to act correctly.
+- For revision reports, lead with the substantive changes, their impact, and what needs review or action; reference unchanged material. Preserve complete standalone documents when requested.
+- Use stable, descriptive headings, meaningful tables, or diagrams when they reduce search or explanation effort. Add navigation for long documents only when useful. Preserve the required format, terminology, and accessible text for critical information. See [output formatting](references/output-formatting.md) for examples.
+
 ## Human-like Writing
 
 - Write like a knowledgeable colleague: direct, natural, specific. Vary sentence length; use one main idea per paragraph.
@@ -74,7 +82,7 @@ Perform one proportionate pass before delivery:
 - At document level: remove optional sections that have no distinct purpose; consolidate duplicated facts and requirements across sections; ensure references resolve and are sufficient for the intended reader.
 - At paragraph/sentence level: identify material formulaic patterns, rewrite affected passages rather than swapping individual words, and check flow, register, terminology, and formatting. Do not treat an isolated stylistic signal as proof of a problem. Leave already-clear text unchanged when editing; protect quotations, code, commands, data, metadata, link targets, normative wording and required structure.
 - Verify mandatory coverage, source fidelity, evidence, uncertainty, and exact output constraints against the source after stylistic edits. Check for added or dropped claims, actors, conditions, exceptions, quantities, negation, sequence and obligation levels. Fix substantive gaps against sources, not by inventing content. Keep required headings even if a different structure would be shorter.
-- Simulate the intended reader: can they understand what matters, interpret the conditions correctly, and decide or act without material follow-up? Fix comprehension gaps from available evidence.
+- Simulate the intended reader: can they understand what matters, interpret the conditions correctly, and decide or act without material follow-up? For long documents, scan the opening, headings, and emphasized text alone: are the core message, material risks, and decisions identifiable, and can the reader locate the details needed to act or verify? Fix comprehension and navigation gaps from available evidence.
 - Deliver only the requested result. Skip cosmetic rewriting if already clear or exact. Do not edit files for review-only requests.
 
 ## Independent Reader Review (internal)
