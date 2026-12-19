@@ -1,6 +1,6 @@
 # Behavior Evaluation — Plain Language and Noise Filtering
 
-**Source of truth:** [cases.json](cases.json) contains 49 prompts (E01–E49), including Vietnamese, long noisy inputs, preservation of business conditions, exact-output contracts and untrusted quotes.
+**Source of truth:** [cases.json](cases.json) contains 53 prompts (E01–E53), including Vietnamese, long noisy inputs, preservation of business conditions, exact-output contracts and untrusted quotes.
 
 | Group | Cases | What they challenge |
 |---|---|---|
@@ -13,12 +13,13 @@
 | Document-level economy | E30–E38 | Complete multi-domain SRS/design/runbook; section deduplication; mandatory structure, standalone coverage and reader effort |
 | Adaptive writing style | E39–E43 | Business prose, normative SRS, expert technical design, English README, nontechnical guide |
 | Natural writing and source preservation | E44–E49 | Staged emphasis, meaningful contrasts, no invented details, exact Markdown/literals, no unnecessary edits, voice without imported facts |
+| Information density and deletion | E50–E53 | Focused paragraphs, noise removal across genres, necessary conditions near rules, useful reference details, concise verified status |
 | Conversational continuity and judgment | E25, E26, E27 | Use prior-turn context without repetition and challenge unsafe assumptions |
 
 ## Evaluation workflow
 
 1. Enable the skill and run **each scenario** from cases.json with the same model/settings being tested. For cases with `messages`, send them as separate prior user/assistant turns and the final user question, not as a flattened transcript. Record the complete response verbatim, model and skill revision.
-2. Independently evaluate the actual response against that case's **mustKeep** / **mustAvoid** criteria. Give 0–2 for each: relevance, clarity, accuracy, contract. For long documents, evaluate unnecessary sections, repeated facts and whether the retained content suffices for execution. Include notes/evidence for scores below 2 and any unsupported claim.
+2. Independently evaluate the actual response against that case's **mustKeep** / **mustAvoid** criteria. Give 0–2 for each: relevance, clarity, accuracy, contract. For long documents, evaluate unnecessary sections, repeated facts and whether the retained content suffices for execution. For E50–E53, check whether each paragraph or list item contributes distinct useful content, conditions stay near their rules, and optional detail passes the Deletion Test without sacrificing completeness or clarity. Include notes/evidence for scores below 2 and any unsupported claim.
 3. Run [the evaluator](run.mjs) on the collected results. The evaluator checks scores and exact JSON/verbatim outputs, line limits and required Markdown headings automatically, **saves a report**, and can compare with a previous report to flag regressions. It cannot automatically judge all semantic nuances.
 4. Review failures and regressions; adjust the skill then rerun the same scenarios. **Do not mark an unrun case as passed.**
 
@@ -30,7 +31,7 @@ For Vietnamese terminology, check E41 and E43 together. E41 should preserve tech
 
 ## Input format
 
-Store a JSON file containing all 49 results. Each item needs a real response and human-review scores:
+Store a JSON file containing all 53 results. Each item needs a real response and human-review scores:
 
 ```json
 {

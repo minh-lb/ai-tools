@@ -191,3 +191,11 @@ Quản lý kiểm tra và phát hành hóa đơn, sau đó hệ thống thông b
 **Cho tài liệu dùng chung:** Hệ thống giới hạn số yêu cầu qua API theo từng tài khoản (rate limit). Mỗi tài khoản được gửi tối đa 60 yêu cầu mỗi phút. Khi vượt giới hạn, API trả mã `429`.
 
 **Lý do:** Lập trình viên có thể tra cứu theo cụm `rate limit`. Người đọc nghiệp vụ cần biết ngưỡng và phạm vi áp dụng. Tài liệu dùng chung giải thích ý nghĩa ở lần đầu để cả hai nhóm dùng được cùng một thuật ngữ.
+
+## 23. Information density — preserve meaningful details
+
+**Trước:** Chức năng Audit Log giúp tăng cường khả năng quản lý và nâng cao tính minh bạch. Hệ thống ghi nhận các thao tác tạo, cập nhật và xóa dữ liệu. Các thao tác này đều được ghi nhận trong nhật ký. Mỗi bản ghi lưu người thực hiện, thời gian và nội dung thay đổi. Chỉ quản trị viên mới được tra cứu nhật ký. Chưa xác định thời hạn lưu log.
+
+**Sau:** Hệ thống ghi lại thao tác tạo, cập nhật và xóa dữ liệu, gồm người thực hiện, thời gian và nội dung thay đổi. Chỉ quản trị viên được tra cứu nhật ký. Chưa xác định thời hạn lưu log.
+
+**Lý do:** Bỏ lời quảng bá và câu lặp, giữ phạm vi, dữ liệu, quyền truy cập và điểm chưa quyết định. Không thêm thông tin hoặc ép mọi ý vào một câu dài.

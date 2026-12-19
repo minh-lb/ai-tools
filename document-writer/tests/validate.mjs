@@ -51,9 +51,9 @@ for (const file of files.filter(f => f.endsWith('.md'))) {
 }
 const scenarios = JSON.parse(readFileSync(path.join(root,'eval/cases.json'),'utf8'));
 const ids = scenarios.map(c=>c.id);
-assert.equal(ids.length,49);
+assert.equal(ids.length,53);
 assert.equal(new Set(ids).size,ids.length,'duplicate eval IDs');
-for (let n=1;n<=49;n++) {
+for (let n=1;n<=53;n++) {
   const id = 'E' + String(n).padStart(2,'0');
   const c = scenarios.find(c=>c.id===id);
   assert.ok(c,'missing '+id);
@@ -83,6 +83,9 @@ assert.ok(scenarios.slice(38).every(c=>c.styleSensitive===true),'style cases mus
 assert.deepEqual(scenarios.find(c=>c.id==='E47').automatic, {type:'headingsExact',value:['## Thiết lập','## Kiểm tra']});
 assert.deepEqual(scenarios.find(c=>c.id==='E48').automatic, {type:'textExact',value:'Hệ thống phải từ chối yêu cầu nếu tài khoản bị khóa.'});
 assert.match(skill,/references\/natural-writing-patterns\.md/);
+assert.match(skill,/Maximize useful information per paragraph/);
+assert.match(skill,/Apply the Deletion Test/);
+assert.match(skill,/avoid forcing readers to reconstruct meaning across sections/);
 assert.match(skill, /^## Editorial Review \(internal\)$/m);
 assert.match(skill, /^## Minimum Sufficient Documentation$/m);
 assert.match(skill, /^## Adaptive Response Depth$/m);
@@ -97,4 +100,4 @@ assert.match(readerReview,/self-review/i);
 const readerScenarios = readFileSync(path.join(root,'eval/reader-scenarios.md'),'utf8');
 assert.deepEqual([...readerScenarios.matchAll(/^\| (R\d{2}) \|/gm)].map(m=>m[1]),Array.from({length:11},(_,i)=>'R'+String(i+1).padStart(2,'0')));
 assert.match(examples, /## 16\. Biên tập văn phong/);
-console.log('PASS: required files, links, 49 eval scenarios, conversational examples, legacy removal');
+console.log('PASS: required files, links, 53 eval scenarios, conversational examples, legacy removal');
