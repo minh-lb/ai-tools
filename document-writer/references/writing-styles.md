@@ -1,6 +1,6 @@
 # Adaptive Writing Style
 
-Choose a style from the intended audience, purpose, and explicit output contract. These are defaults, not templates or extra required sections. Do not infer facts from the examples. When genres overlap, use the style that best supports the reader's action.
+Choose a style from the intended audience, purpose, and explicit output contract. Apply Document Abstraction Control: these are defaults, not templates or extra required sections; keep cross-layer details only when required or needed for decisions, action or verification. Do not infer facts from the examples. When genres overlap, use the style that best supports the reader's action.
 
 | Document | Style | Avoid |
 |---|---|---|
@@ -8,6 +8,8 @@ Choose a style from the intended audience, purpose, and explicit output contract
 | SRS | Unambiguous, testable requirements; consistent actors, states and normative verbs. Distinguish required, optional and unresolved. | Vague adjectives, ambiguous pronouns, changing requirement strength to sound natural. |
 | Basic Design | Explain the user/business flow in chronological or logical order; group permissions and exceptions near the relevant step. | Repeating the same rule in overview, flow and conclusion; premature implementation detail. |
 | Technical Design | Precise engineering terms; mechanisms, boundaries, failure behavior, constraints and material trade-offs. | Introductory tutorials for engineers, invented mechanisms, unexplained project-specific abbreviations. |
+| API Specification | Exact endpoints, schemas, validation, status codes, errors and required authentication/authorization. | REST tutorials, guessed fields, unrelated implementation. |
+| Test Case | Preconditions, test data, actions, expected results and requirement traceability. | Repeating the full business specification, unrequested automation code. |
 | User Guide / Runbook | Direct instructions, explicit prerequisites, actions, outcomes and exception branches. Use numbered steps only when sequence matters. | Passive, vague directions; unsafe compression; unnecessary background. |
 | README | Purpose, actual prerequisites, verified setup/usage and relevant limitations; retain exact commands. | Marketing, duplicated reference documentation, invented commands. |
 | Status / Review Report | Outcome, evidence, impact and blocker or action when relevant; concise, neutral, concrete. | Process narration, inflated severity, claims beyond evidence. |

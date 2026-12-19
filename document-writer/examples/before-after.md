@@ -207,3 +207,13 @@ Quản lý kiểm tra và phát hành hóa đơn, sau đó hệ thống thông b
 **Sau:** Chỉ quản lý phụ trách tòa nhà mới được duyệt hóa đơn thuộc tòa nhà đó. Hóa đơn đã duyệt không được duyệt lại.
 
 **Lý do:** Gộp hai cách diễn đạt về quyền và giữ phạm vi cùng ngoại lệ. Nếu các yêu cầu có ID bắt buộc, giữ khả năng truy vết thay vì xóa ID.
+
+## 25. Source grounding — an unread file is not evidence
+
+**Nguồn:** Đăng nhập email/mật khẩu; tài liệu `auth-policy.md` được nhắc đến nhưng chưa truy cập được. Phạm vi yêu cầu gồm chính sách khóa tài khoản.
+
+**Sai:** Theo `auth-policy.md`, hệ thống khóa tài khoản trong 30 phút sau 5 lần nhập sai.
+
+**Đúng:** Hỗ trợ đăng nhập bằng email và mật khẩu. Chính sách khóa tài khoản: chưa xác minh được do chưa truy cập được `auth-policy.md`.
+
+Nếu được yêu cầu thiết kế, có thể đưa ra phương án riêng dưới nhãn đề xuất chờ xác nhận. Không mô tả phương án đó như yêu cầu hoặc hành vi đã triển khai.

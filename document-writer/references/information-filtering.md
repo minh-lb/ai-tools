@@ -2,7 +2,7 @@
 
 ## The filter
 
-Classify each idea against the user's immediate goal:
+Apply the Information Admission Gate before drafting: what required field or concrete reader question, decision, action or verification does this item serve? If none, remove it even when true or unique. Classify candidate content by its role:
 
 | Class | Meaning | Action |
 |---|---|---|
@@ -12,6 +12,18 @@ Classify each idea against the user's immediate goal:
 | Noise | Restated prompt, generic introduction, repeated conclusion, obvious advice, speculative detail, irrelevant architecture, internal process narration | Remove |
 
 **Deletion Test:** For optional content, ask whether removing it changes the reader's understanding, decision, action, or ability to verify; or introduces ambiguity or risk. If none apply, remove or consolidate it. Never delete required content or justified repetition (e.g. a safety-critical rule in a standalone procedure).
+
+## Noise Detection
+
+| Noise | Remove when | Keep when |
+|---|---|---|
+| Generic background or benefits | Familiar, promotional or unrelated to a decision | Context or supported benefit changes understanding or choice |
+| Unnecessary rationale or examples | Merely explain an obvious rule | Resolve ambiguity or explain a material trade-off |
+| Speculative scope | Unrequested possibilities or guesses | Explicitly requested proposals, clearly labeled |
+| Wrong abstraction level | Architecture in a business spec, code in a functional flow, REST tutorial for engineers | A required constraint, contract or necessary cross-layer detail |
+| Process narration or structural filler | Describes writing activity or adds ceremonial headings | Necessary evidence, limitations, navigation or mandatory fields |
+
+When removing true but irrelevant source details, preserve all mandatory coverage. Use [writing styles](writing-styles.md) to select depth.
 
 ## Apply in order
 
