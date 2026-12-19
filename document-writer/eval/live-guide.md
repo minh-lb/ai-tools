@@ -14,7 +14,7 @@ node document-writer/tests/eval-runner.mjs
 # Validate setup without sending any model request:
 node document-writer/eval/live.mjs --model <supported-model-id> --dry-run
 
-# 53-case A/B evaluation; uses 106 generation and 106 judge requests:
+# 58-case A/B evaluation; uses 116 generation and 116 judge requests:
 node document-writer/eval/live.mjs --model <supported-model-id> --judge-model <supported-judge-model-id> --out-dir ./document-writer-eval-results
 
 # Compare against a previous version (save the old SKILL.md first):
@@ -31,6 +31,7 @@ Exit codes: 0 = selected judged cases pass without regressions, or an ungraded c
 - E39–E43 test adaptive genre and writing style; E44–E49 test natural prose and source fidelity, including avoiding unnecessary rewriting and invented details. Clarity must be 2 for these cases. Do not reward casual wording or varied phrasing that weakens a technical contract.
 - Compare factual accuracy, preservation of business conditions, natural wording, conversational continuity, response depth, noise reduction and format compliance; do not reward shorter answers that lose material information.
 - E50–E53 test information density, deletion, reference placement and reading effort. Compare content and semantic scores, not raw length alone.
+- E54–E58 test content deduplication; judge meaning and traceability rather than repeated tokens. Preserve independent safety instructions and do not reconcile conflicting source facts without evidence.
 - E25–E26 supply fixed prior user/assistant turns in both conditions, not a fully free-form conversation.
 - Blind AI judging is fallible. Manually review all failures and representative successes before treating a result as confirmed.
 - The runner loads only the core SKILL.md. It measures quality with the skill explicitly loaded; it does not verify whether a real agent automatically activates the skill or loads optional references, or whether independent Reader/Evaluator subagents were used. See [workflow evaluation](reader-scenarios.md) for that separate test.

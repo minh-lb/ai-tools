@@ -42,6 +42,14 @@ try {
   verbose.results.find(r=>r.id==='E30').scores.relevance=1;
   assert.equal(run(verbose,'verbose.json').code,1,'document-level redundancy must fail');
 
+  const duplicate = structuredClone(full);
+  duplicate.results.find(r=>r.id==='E54').scores.relevance=1;
+  assert.equal(run(duplicate,'duplicate-fail.json').code,1,'semantic redundancy score must fail');
+
+  const overDedup = structuredClone(full);
+  overDedup.results.find(r=>r.id==='E57').scores.accuracy=1;
+  assert.equal(run(overDedup,'over-dedup-fail.json').code,1,'loss of essential repetition must fail');
+
   const badStyle = structuredClone(full);
   badStyle.results.find(r=>r.id==='E39').scores.clarity=1;
   assert.equal(run(badStyle,'style-fail.json').code,1,'material style mismatch must fail');
@@ -75,7 +83,7 @@ try {
   const invalid = structuredClone(full);
   delete invalid.results[0].scores.accuracy;
   assert.equal(run(invalid,'score-fail.json').code,1,'missing score must not pass');
-  console.log('PASS: evaluator baseline, regression, incomplete, strict JSON, max lines, missing score');
+  console.log('PASS: evaluator baseline, regression, deduplication scores, incomplete, strict JSON, max lines, missing score');
 } finally {
   rmSync(temp,{recursive:true,force:true});
 }

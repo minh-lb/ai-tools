@@ -199,3 +199,11 @@ Quản lý kiểm tra và phát hành hóa đơn, sau đó hệ thống thông b
 **Sau:** Hệ thống ghi lại thao tác tạo, cập nhật và xóa dữ liệu, gồm người thực hiện, thời gian và nội dung thay đổi. Chỉ quản trị viên được tra cứu nhật ký. Chưa xác định thời hạn lưu log.
 
 **Lý do:** Bỏ lời quảng bá và câu lặp, giữ phạm vi, dữ liệu, quyền truy cập và điểm chưa quyết định. Không thêm thông tin hoặc ép mọi ý vào một câu dài.
+
+## 24. Deduplication — overlapping rules are not identical
+
+**Trước:** Chỉ quản lý được duyệt hóa đơn. Người có quyền phê duyệt hóa đơn là quản lý. Quản lý chỉ được duyệt hóa đơn thuộc tòa nhà mình phụ trách. Hóa đơn đã duyệt không được duyệt lại.
+
+**Sau:** Chỉ quản lý phụ trách tòa nhà mới được duyệt hóa đơn thuộc tòa nhà đó. Hóa đơn đã duyệt không được duyệt lại.
+
+**Lý do:** Gộp hai cách diễn đạt về quyền và giữ phạm vi cùng ngoại lệ. Nếu các yêu cầu có ID bắt buộc, giữ khả năng truy vết thay vì xóa ID.

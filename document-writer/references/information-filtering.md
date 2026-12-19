@@ -38,7 +38,19 @@ Do not automatically truncate to a word count or a fixed number of bullets. Do n
 
 ## Document-level filtering
 
-Before drafting, map mandatory facts to the smallest set of useful sections. For every optional section ask: what reader decision, action, or verification would fail if this section were absent? If none, omit it. Merge sections that answer the same question. Assign each requirement a canonical location and refer to it elsewhere only when needed. Repeat a short safety-critical condition when a standalone procedure would otherwise be ambiguous or unsafe. Minimize reader effort, not just words. Use existing verified accessible references instead of restating whole documents; preserve necessary context for standalone output. Do not remove mandated sections or specialized artifact coverage. Stop once the intended reader can use the document; avoid adding material merely because it is related.
+Before drafting, map mandatory facts to the smallest set of useful sections. Apply the Deletion Test to optional sections; merge sections that answer the same question unless the format requires them. Stop when the intended reader can use the document.
+
+## Content Deduplication
+
+| Pattern | Treatment |
+|---|---|
+| Identical wording or paraphrase | Keep one authoritative statement of the meaning. |
+| Partial overlap | Consolidate shared information; keep distinct actors, conditions, scopes, obligation levels, exceptions, evidence and outcomes. |
+| Overlapping sections, summaries, tables or diagrams | Assign the full detail to its canonical section; use only the takeaway or a useful reference elsewhere. Preserve mandatory headings and the mapping from each traceability ID to its shared and unique requirements. |
+| Repeated content across documents | Link to verified authoritative material accessible to the intended reader, with enough local context. Do not remove content required for standalone use or alter other documents outside the task. |
+| Apparent duplicate with conflicting values or rules | Use verified source precedence if established; otherwise flag the conflict or unresolved decision. Never merge incompatible facts into a guessed rule. |
+
+Allow bounded repetition when the reading path needs a short overview, when a critical warning must accompany an action, or when the output contract requires independent sections. Do not count necessary terminology, identifiers, quotations or standardized normative wording as redundant merely because they recur. Avoid replacing a short useful rule with a costly cross-reference.
 
 ## Information density
 
